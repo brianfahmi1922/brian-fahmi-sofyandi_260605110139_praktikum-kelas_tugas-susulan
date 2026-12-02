@@ -1,0 +1,66 @@
+import java.util.Scanner;
+
+public class perpustakaan {
+    static Scanner input = new Scanner(System.in);
+
+    static void tampilkanMenu() {
+        int pilihan = -1;
+
+        // perulangan untuk menampilkan menu secara terus menerus
+        while (pilihan != 0 ) {
+            System.out.println("========== PERPUSTAKAAN ==========");
+            System.out.println("1. Lihat Daftar Buku");
+            System.out.println("2. Pinjam Buku");
+            System.out.println("3. Kembalikan Buku");
+            System.out.println("0. Keluar");
+            System.out.println("Pilih menu : ");
+            
+            pilihan = input.nextInt();
+
+            // pilihan langsung saya proses menggunakan switch case
+            switch (pilihan) { 
+                case 1:
+                    System.out.println("========== DAFTAR BUKU ==========");
+                    System.out.println("1. Basis Data");
+                    System.out.println("2. Discrete Mathematics");
+                    System.out.println("3. Calculus");
+                    break;
+
+                case 2:
+                    System.out.print("Masukkan No Buku : ");
+                    int pinjam = input.nextInt();
+
+                    if (pinjam >= 1 && pinjam <= 3){ // memeriksa apakah no buku berada di antara 1 - 3
+                        System.out.println("Berhasil dipinjam");
+                    } else {
+                        System.out.println("Buku tidak tersedia");
+                    }
+                    break;
+
+                case 3:
+                   System.out.print("Masukkan No Buku : ");
+                    int kembali = input.nextInt();
+
+                    if (kembali >= 1 && kembali <= 3) {
+                        System.out.println("Berhasil dikembalikan");
+                    } else {
+                        System.out.println("Buku tidak tersedia");
+                    }
+                    break;
+
+                case 0: 
+                    System.out.println("Matur Nuwun");
+                    break;
+
+
+                default:
+                    System.out.println("Pilihan Tidak Tersedia");
+            }
+        
+        }
+    }
+
+    public static void main(String[] args) {
+        tampilkanMenu();
+    }
+}
